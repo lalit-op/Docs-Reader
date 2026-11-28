@@ -72,3 +72,7 @@ Do not commit secrets or real documents. GitHub Actions (`.github/workflows/web.
 ## Tests
 
 `npm test` runs Worker tests with simulated Telegram and SQLite; `python tests/test_rendering.py` uses real local PDFium/LibreOffice conversions (requires Python test dependencies python-docx, openpyxl, python-pptx and reportlab). See `TEST-RESULTS.md`. The website, local UI and Android app have not been verified on a real user device, and real cloud deployment remains pending.
+
+## Version 2.1 — reader update
+
+Open multiple documents in separate tabs, return to the library and resume your open tabs. Page-based documents retain page number, zoom and fit mode during the current session. The page rail renders thumbnails in groups of 12. Hosted worksheet previews support merged cells and basic alignment; hosted slide text inherits additional placeholder properties. Full-fidelity Office pages remain local-only and depend on LibreOffice and fonts. This is a read-only release, not an editing suite. Cloud configuration is unchanged from 2.0.
