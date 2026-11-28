@@ -1,0 +1,38 @@
+name: Build HR Read Web
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'web/**'
+      - 'desktop/**'
+      - 'worker/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'package.json'
+      - '.github/workflows/web.yml'
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: node --check web/app.js && node --check web/reader.js && node --check web/office.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HR-Read-Web
+          path: web/
+  local-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libreoffice-writer libreoffice-calc libreoffice-impress fonts-liberation
+      - run: pip install -r desktop/requirements.txt python-docx openpyxl python-pptx reportlab
+      - run: python tests/test_rendering.py

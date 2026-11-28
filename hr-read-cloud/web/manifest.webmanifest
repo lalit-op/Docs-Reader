@@ -1,0 +1,1 @@
+{"name": "HR Read \u2013 Office Workspace", "short_name": "HR Read", "start_url": "./", "display": "standalone", "background_color": "#f5f6fa", "theme_color": "#285be8", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
