@@ -1,0 +1,52 @@
+name: Import HR Read 2.0
+on:
+  push:
+    branches: [main]
+    paths: ['HR-Read-2.0-Integrated-Source.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and extract exact source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '4a3fb1fc23baa5a57796c2932b7b557927739f162a01204b4084a6c9743300fd  HR-Read-2.0-Integrated-Source.zip' | sha256sum -c -
+          test ! -e hr-read-cloud
+          python - <<'PY'
+          import pathlib, zipfile
+          with zipfile.ZipFile('HR-Read-2.0-Integrated-Source.zip') as z:
+              for entry in z.infolist():
+                  p = pathlib.PurePosixPath(entry.filename)
+                  if p.is_absolute() or '..' in p.parts or not p.parts or p.parts[0] != 'hr-read-cloud':
+                      raise ValueError('Unsafe archive path')
+                  if (entry.external_attr >> 16) & 0o170000 == 0o120000:
+                      raise ValueError('Symlink rejected')
+              z.extractall('.')
+          PY
+          chmod +x hr-read-cloud/start-local.sh
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add hr-read-cloud
+          git commit -m "Import verified HR Read 2.0 source"
+          git push origin HEAD:main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and test web
+        working-directory: hr-read-cloud
+        run: |
+          npm install --no-audit --no-fund
+          npm test
+          npm run build
+          node --check web/app.js
+          node --check web/reader.js
+          node --check web/office.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HR-Read-Web
+          path: hr-read-cloud/web/
