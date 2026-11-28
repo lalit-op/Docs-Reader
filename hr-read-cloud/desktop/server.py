@@ -101,7 +101,7 @@ class Handler(BaseHTTPRequestHandler):
                 finally: page.close()
         if p.startswith('/api/'):
             if not GATEWAY: return self.js({'error':'Cloud gateway not configured. Set HR_CLOUD_GATEWAY when starting the local app.'},503)
-            if not re.fullmatch(r'/api/(status|files(?:/[a-f0-9]{64})?|chunks/[a-f0-9]{64})',p): return self.js({'error':'Unknown cloud route'},404)
+            if not re.fullmatch(r'/api/(status|health|files(?:/[a-f0-9]{64})?|chunks/[a-f0-9]{64})',p): return self.js({'error':'Unknown cloud route'},404)
             data=self.body(8*1024*1024) if self.command in ('POST','PUT','PATCH') else None
             req=Request(GATEWAY+self.path,data=data,method=self.command,headers={'Authorization':self.headers.get('Authorization',''),'Content-Type':self.headers.get('Content-Type','application/octet-stream')})
             try: res=OPENER.open(req,timeout=90)
