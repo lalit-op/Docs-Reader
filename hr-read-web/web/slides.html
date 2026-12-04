@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1726a0">
+<title>HR Read Studio | Presentations</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="jszip.min.js"></script>
+<script defer src="powerpoint.js"></script>
+
+<link rel="stylesheet" href="cloud.css">
+<script defer src="cloud.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <a class="brand" href="/"><span class="mark" data-icon="layers"></span><span>HR Read<span class="brand-studio"> Studio</span></span></a>
+  <div class="doc"><input id="title" aria-label="Presentation name" maxlength="100"><span id="saved" role="status">Saved on this device</span></div>
+  <div class="top-actions"><span id="cloud-controls"></span><a class="subtle reader-link" href="reader.html" data-icon="folder">File reader</a><button class="primary" data-action="present" data-icon="play">Present</button></div>
+</header>
+<nav id="tabs" class="tabs" aria-label="Presentation tools"></nav>
+<div id="ribbon" class="ribbon" aria-label="Commands"></div>
+<main class="editor">
+  <aside class="slides">
+    <div class="section-label"><h2>Slides</h2><button class="icon-button" data-action="newSlide" data-icon="plus" aria-label="New slide" title="New slide"></button></div>
+    <div id="thumbs" class="thumbs"></div>
+    <button class="add-slide" data-action="newSlide" data-icon="plus">New slide</button>
+  </aside>
+  <section class="workspace" aria-label="Slide editor">
+    <div class="workspace-bar"><span data-icon="monitor">Slide canvas</span><span class="ratio">16:9</span></div>
+    <div class="stage" id="stage"><div id="slide-frame" class="slide-frame"><div id="slide" class="slide"></div></div></div>
+    <div class="notes"><label for="notes" data-icon="note">Speaker notes</label><textarea id="notes" rows="1" placeholder="Add notes for this slide…"></textarea></div>
+  </section>
+  <aside class="inspector"><div class="section-label"><h2>Properties</h2><span data-icon="sliders"></span></div><div id="properties" class="properties"></div></aside>
+</main>
+<footer class="statusbar"><span id="position"></span><div class="zoom"><span data-icon="search"></span><label class="sr-only" for="zoom">Zoom</label><input id="zoom" type="range" min="30" max="140" step="5" value="100"><output id="zoom-value">100%</output><button data-action="fit" data-icon="fit">Fit</button></div></footer>
+</div>
+<dialog id="presentation" aria-label="Presentation mode"><div class="show-slide" id="show-slide"></div><div class="show-controls"><button data-action="prevShow" data-icon="left" aria-label="Previous slide"></button><span id="show-position"></span><button data-action="nextShow" data-icon="right" aria-label="Next slide"></button><button data-action="exitShow" data-icon="close">Exit</button></div></dialog>
+<dialog id="confirm-new" class="confirm-dialog"><form method="dialog"><h2>New presentation</h2><p>Start with a blank slide? Export an HR project file first if you want to keep this draft.</p><div><button value="cancel">Cancel</button><button class="primary" value="new">Start new</button></div></form></dialog>
+<input id="image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+<input id="project-file" type="file" accept=".hrslides,.json,application/json" hidden>
+<div class="toast" id="toast" role="status" hidden></div>
+</body></html>

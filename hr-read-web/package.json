@@ -1,0 +1,6 @@
+{
+  "name": "hr-read-web",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "node scripts/build.mjs", "dev": "npm run build && node scripts/dev.mjs"}
+}
