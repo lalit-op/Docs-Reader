@@ -1,0 +1,21 @@
+{
+  "name": "hr-read-studio",
+  "main": "cloudflare/key-worker.mjs",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": true,
+  "preview_urls": false,
+  "build": {
+    "command": "npm run build"
+  },
+  "vars": {
+    "HR_READ_KEY_DIGEST": "b697c07a0f1bdf1a2dec32acbcc0bdd122902e37dd7635ff35211d98e662467f"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hr-read-studio",
+      "database_id": "65fa1d25-3715-428c-8e0a-910755be7803",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}
